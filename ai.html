@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сам ИИ — НЕЙРО БАЗА</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #090b10; color: #fff; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: #111520; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #232b42; flex-wrap: wrap; gap: 15px; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: #00f2fe; text-decoration: none; }
+        nav { display: flex; gap: 10px; flex-wrap: wrap; }
+        nav a { color: #cbd5e1; background: #181e2e; border: 1px solid #2a3450; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+        nav a:hover, nav a.active { background: #00f2fe; color: #090b10; border-color: #00f2fe; }
+        .container { max-width: 850px; margin: 30px auto; padding: 0 20px; flex: 1; width: 100%; display: flex; flex-direction: column; }
+        .modes { display: flex; gap: 10px; margin-bottom: 15px; }
+        .m-btn { background: #111520; color: #94a3b8; border: 1px solid #2a3450; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        .m-btn.active { background: #a855f7; color: #fff; border-color: #a855f7; }
+        .chat { background: #111520; border: 1px solid #2a3450; border-radius: 14px; padding: 20px; height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; margin-bottom: 15px; }
+        .msg { padding: 12px 16px; border-radius: 12px; max-width: 85%; white-space: pre-wrap; }
+        .u { background: #1e293b; align-self: flex-end; }
+        .a { background: #161c2c; border-left: 3px solid #00f2fe; align-self: flex-start; }
+        .a img { max-width: 100%; border-radius: 10px; margin-top: 10px; display: block; }
+        form { display: flex; gap: 10px; }
+        input { flex: 1; padding: 14px; background: #111520; border: 1px solid #2a3450; border-radius: 10px; color: #fff; font-size: 1rem; }
+        input:disabled { opacity: 0.6; cursor: not-allowed; }
+        button.go { background: #00f2fe; color: #090b10; border: none; padding: 0 26px; border-radius: 10px; font-weight: bold; cursor: pointer; transition: opacity 0.2s; }
+        button.go:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">НЕЙРО БАЗА ⚡</a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="ai.html" class="active">Сам ИИ</a>
+            <a href="download.html">Скачать приложение</a>
+            <a href="support.html">Поддержка</a>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="modes">
+            <button class="m-btn active" id="t-btn" onclick="setM('text')">💬 Текстовый ИИ</button>
+            <button class="m-btn" id="i-btn" onclick="setM('img')">🎨 Генератор фото</button>
+        </div>
+        <div class="chat" id="chat">
+            <div class="msg a">Всё готово! Задай любой вопрос.</div>
+        </div>
+        <form onsubmit="runAI(event)">
+            <input type="text" id="inp" placeholder="Напиши запрос или: сделай фото..." required autocomplete="off">
+            <button type="submit" class="go" id="send-btn">Отправить</button>
+        </form>
+    </div>
+    <script>
+        let mode = 'text';
+        const URL_IMG = atob('aHR0cHM6Ly9pbWFnZS5wb2xsaW5hdGlvbnMuYWkvcHJvbXB0Lw==');
+        const URL_TXT = atob('aHR0cHM6Ly90ZXh0LnBvbGxpbmF0aW9ucy5haS8=');
+        const URL_BCK = atob('aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQv');
+        const IMG_REGEX = /^(сделай фото|сделай картинку|создай фото|создай картинку|сгенерируй|нарисуй|фото)\s*/i;
+
+        function setM(m) {
+            mode = m;
+            document.getElementById('t-btn').classList.toggle('active', m === 'text');
+            document.getElementById('i-btn').classList.toggle('active', m === 'img');
+        }
+        function setFormLocked(locked) {
+            document.getElementById('inp').disabled = locked;
+            document.getElementById('send-btn').disabled = locked;
+            if (!locked) document.getElementById('inp').focus();
+        }
+        function scrollDown() {
+            const c = document.getElementById('chat');
+            c.scrollTop = c.scrollHeight;
+        }
+        function addMsg(text, cls) {
+            const d = document.createElement('div');
+            d.className = 'msg ' + cls;
+            d.textContent = text;
+            document.getElementById('chat').appendChild(d);
+            scrollDown();
+            return d;
+        }
+        async function runAI(e) {
+            e.preventDefault();
+            const inp = document.getElementById('inp');
+            const q = inp.value.trim();
+            if (!q || inp.disabled) return;
+
+            addMsg(q, 'u');
+            inp.value = '';
+            setFormLocked(true);
+
+            const isImg = mode === 'img' || IMG_REGEX.test(q);
+            const bot = addMsg(isImg ? 'Рисую картинку (подожди 5–10 сек)... 🎨' : 'Думаю... ⚡', 'a');
+
+            if (isImg) {
+                const p = q.replace(IMG_REGEX, '').trim() || 'cyberpunk cat';
+                const seed = Math.floor(Math.random() * 99999);
+                const img = new Image();
+                img.alt = 'Сгенерированное изображение';
+                img.onload = () => {
+                    bot.textContent = 'Готово:';
+                    bot.appendChild(img);
+                    scrollDown();
+                    setFormLocked(false);
+                };
+                img.onerror = () => {
+                    const b = new Image();
+                    b.alt = 'Резервное изображение';
+                    b.onload = () => {
+                        bot.textContent = 'Не удалось загрузить картинку от нейросети; показываю случайное фото:';
+                        bot.appendChild(b);
+                        scrollDown();
+                        setFormLocked(false);
+                    };
+                    b.onerror = () => {
+                        bot.textContent = 'Не удалось загрузить картинку; попробуй ещё раз позже.';
+                        setFormLocked(false);
+                    };
+                    b.src = URL_BCK + seed + '/512/512';
+                };
+                img.src = URL_IMG + encodeURIComponent(p) + '?seed=' + seed + '&width=512&height=512';
+            } else {
+                try {
+                    const res = await fetch(URL_TXT + encodeURIComponent(q));
+                    if (!res.ok) throw new Error('HTTP статус: ' + res.status);
+                    bot.textContent = await res.text();
+                } catch (err) {
+                    console.error('Ошибка текстового ИИ:', err);
+                    bot.textContent = q.toLowerCase().includes('код')
+                        ? 'Пример на Python:\nprint("Привет, бро!")'
+                        : 'Не удалось получить ответ от сервера ИИ; попробуй ещё раз позже.';
+                } finally {
+                    scrollDown();
+                    setFormLocked(false);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

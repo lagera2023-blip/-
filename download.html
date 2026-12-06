@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скачать приложение — НЕЙРО БАЗА</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #090b10; color: #ffffff; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: #111520; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #232b42; flex-wrap: wrap; gap: 15px; }
+        .logo { font-size: 1.5rem; font-weight: 800; background: linear-gradient(90deg, #00f2fe, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+        nav { display: flex; gap: 10px; flex-wrap: wrap; }
+        nav a { color: #cbd5e1; background: #181e2e; border: 1px solid #2a3450; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s; }
+        nav a:hover { border-color: #00f2fe; color: #00f2fe; transform: translateY(-2px); }
+        nav a.active { background: linear-gradient(90deg, #00f2fe, #3b82f6); color: #090b10; border-color: transparent; }
+
+        .container { max-width: 900px; margin: 50px auto; padding: 0 20px; flex: 1; text-align: center; }
+        h1 { font-size: 2.6rem; color: #00f2fe; margin-bottom: 15px; }
+        .subtitle { color: #94a3b8; font-size: 1.15rem; max-width: 650px; margin: 0 auto 40px; }
+
+        .dl-grid { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; margin-bottom: 45px; }
+        .dl-card { background: #111520; border: 1px solid #2a3450; border-radius: 16px; padding: 30px; width: 380px; text-align: left; }
+        .dl-card h2 { color: #ffffff; margin-bottom: 10px; font-size: 1.4rem; }
+        .dl-card p { color: #94a3b8; margin-bottom: 20px; font-size: 0.95rem; }
+        .btn-dl { display: block; width: 100%; text-align: center; background: linear-gradient(90deg, #00f2fe, #3b82f6); color: #090b10; padding: 14px; font-weight: bold; font-size: 1.05rem; border: none; border-radius: 10px; cursor: pointer; text-decoration: none; transition: 0.2s; }
+        .btn-dl:hover { transform: scale(1.03); box-shadow: 0 0 20px rgba(0, 242, 254, 0.35); }
+        .btn-purple { background: linear-gradient(90deg, #a855f7, #ec4899); color: #ffffff; }
+
+        .steps { background: #111520; border: 1px solid #232b42; border-radius: 14px; padding: 25px; text-align: left; max-width: 785px; margin: 0 auto; }
+        .steps h3 { color: #00f2fe; margin-bottom: 12px; }
+        .steps ol { padding-left: 20px; color: #cbd5e1; }
+        .steps li { margin-bottom: 8px; }
+
+        footer { text-align: center; padding: 30px; background: #06080c; color: #64748b; border-top: 1px solid #1a2030; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">НЕЙРО БАЗА ⚡</a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="ai.html">Сам ИИ</a>
+            <a href="download.html" class="active">Скачать приложение</a>
+            <a href="support.html">Поддержка</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Скачать НЕЙРО БАЗУ как приложение</h1>
+        <p class="subtitle">Установи нейросеть на компьютер или телефон, чтобы запускать её в отдельном окне без вкладок браузера.</p>
+
+        <div class="dl-grid">
+            <div class="dl-card">
+                <h2>💻 Версия для ПК (Windows / Mac)</h2>
+                <p>Скачивается готовый автономный файл приложения (`NeuroBaza_App.html`), который можно положить на рабочий стол и запускать в один клик.</p>
+                <button class="btn-dl" onclick="downloadStandaloneApp()">⬇ Скачать файл приложения (12 КБ)</button>
+            </div>
+
+            <div class="dl-card">
+                <h2>📱 Установка как PWA-приложение</h2>
+                <p>Открой страницу «Сам ИИ» в браузере Chrome, Edge или Яндекс, нажми на меню браузера (три точки) → «Установить приложение».</p>
+                <a href="ai.html" class="btn-dl btn-purple">Перейти в ИИ для установки →</a>
+            </div>
+        </div>
+
+        <div class="steps">
+            <h3>Как сделать ярлык как у настоящей программы в Chrome / Edge:</h3>
+            <ol>
+                <li>Нажми кнопку <strong>«Скачать файл приложения»</strong> выше и сохрани файл на Рабочий стол.</li>
+                <li>Открой скачанный файл в браузере Google Chrome или Microsoft Edge.</li>
+                <li>В правом верхнем углу браузера нажми <strong>три точки → «Сохранить и поделиться» → «Установить страницу как приложение»</strong>.</li>
+                <li>Готово! Появится отдельное окно программы без адресной строки и иконка в меню «Пуск».</li>
+            </ol>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 НЕЙРО БАЗА. Возникли трудности с установкой? Пиши в <a href="support.html" style="color:#00f2fe;">Поддержку</a>.</p>
+    </footer>
+
+    <script>
+        function downloadStandaloneApp() {
+            const appCode = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>НЕЙРО БАЗА — Desktop App</title>
+<style>
+body { background:#090b10; color:#fff; font-family:sans-serif; display:flex; flex-direction:column; height:100vh; margin:0; }
+.top { background:#111520; padding:15px 20px; border-bottom:1px solid #232b42; display:flex; justify-content:space-between; align-items:center; }
+.title { font-weight:bold; color:#00f2fe; font-size:1.2rem; }
+.box { flex:1; padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
+.msg { padding:12px 16px; border-radius:10px; max-width:80%; white-space:pre-wrap; }
+.u { background:#1e293b; align-self:flex-end; }
+.a { background:#161c2c; border-left:3px solid #00f2fe; align-self:flex-start; }
+.bar { display:flex; padding:15px; background:#111520; gap:10px; }
+input { flex:1; padding:12px; border-radius:8px; border:1px solid #2a3450; background:#090b10; color:#fff; }
+button { padding:12px 24px; border-radius:8px; border:none; background:#00f2fe; color:#090b10; font-weight:bold; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="top"><span class="title">НЕЙРО БАЗА APP ⚡</span><span>Автономный клиент</span></div>
+<div class="box" id="b"><div class="msg a">Приложение запущено! Напиши любой запрос ниже (для генерации картинки начни запрос со слова /art).</div></div>
+<form class="bar" onsubmit="run(event)"><input id="i" placeholder="Напиши запрос или /art кот в космосе..." required><button>Отправить</button></form>
+<script>
+async function run(e){
+e.preventDefault();
+const i=document.getElementById('i'), b=document.getElementById('b'), v=i.value.trim();
+if(!v)return;
+b.innerHTML+='<div class="msg u">'+v+'</div>'; i.value='';
+const id='m'+Date.now(); b.innerHTML+='<div class="msg a" id="'+id+'">Думаю...</div>';
+if(v.startsWith('/art ')){
+const p=v.replace('/art ','');
+const url='https://pollinations.ai';
+document.getElementById(id).innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:8px;">';
+}else{
+const r=await fetch('https://pollinations.ai);
+document.getElementById(id).innerText=await r.text();
+}
+b.scrollTop=b.scrollHeight;
+}
+<\/script>
+</body>
+</html>`;
+            const blob = new Blob([appCode], { type: 'text/html;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'NeuroBaza_App.html';
+            link.click();
+        }
+    </script>
+
+</body>
+</html>
